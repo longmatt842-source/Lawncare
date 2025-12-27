@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>WYT — Where Yard-Tenders Thrive</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="WYT — The #1 app where lawn-care singles find love." />
+  <style>
+    :root {
+      --bg: #071208;
+      --bg-alt: #0f1e10;
+      --accent: #68c15c;
+      --accent-soft: #2e6b32;
+      --text: #f5f7f4;
+      --muted: #a9b6a3;
+      --card: #101c11;
+      --danger: #f97373;
+      --shadow-soft: 0 18px 40px rgba(0,0,0,0.5);
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --font-display: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-display);
+      background: radial-gradient(circle at top left, #123118 0, #050906 50%, #020403 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+      position: relative;
+    }
+
+    /* App launch badge (bottom-left) */
+    .app-launch {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      background: rgba(7, 18, 8, 0.95);
+      border-radius: 16px;
+      padding: 10px 14px;
+      border: 1px solid rgba(104, 193, 92, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      backdrop-filter: blur(10px);
+      z-index: 50;
+    }
+
+    .app-launch-emoji {
+      font-size: 20px;
+    }
+
+    .app-launch-text {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .app-launch-text strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Header */
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 30% 20%, #a9ff8f, #68c15c 35%, #123118 80%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #031004;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .brand-tagline {
+      font-weight: 600;
+      font-size: 14px;
+      color: #e6f7e3;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .nav-link {
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .nav-link:hover {
+      background: rgba(104, 193, 92, 0.08);
+      color: var(--text);
+    }
+
+    .nav-cta {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #68c15c, #8cf07d);
+      color: #041105;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      border: none;
+    }
+
+    /* Hero */
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 36px;
+      align-items: center;
+      margin-bottom: 50px;
+    }
+
+    .hero-kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: 38px;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 420px;
+      margin-bottom: 20px;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .pill {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      border-radius: 999px;
+      border: 1px solid rgba(168, 206, 160, 0.2);
+      padding: 6px 10px;
+      color: var(--muted);
+    }
+
+    .pill-strong {
+      border-color: rgba(104, 193, 92, 0.6);
+      color: #e6f7e3;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .hero-cta-primary {
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, #68c15c, #a9ff8f);
+      color: #031004;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-cta-secondary {
+      padding: 10px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(168, 206, 160, 0.2);
+      background: rgba(5, 16, 6, 0.8);
+      color: var(--muted);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .hero-footnote {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .hero-footnote strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Hero visual */
+
+    .hero-visual {
+      background: radial-gradient(circle at top, #183a21, #050906 70%);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      border: 1px solid rgba(104, 193, 92, 0.25);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(7,18,8,0.95);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 11px;
+      color: var(--muted);
+      border: 1px solid rgba(104,193,92,0.4);
+    }
+
+    .hero-yard-card {
+      background: #0c150d;
+      border-radius: 16px;
+      padding: 14px;
+      border: 1px solid rgba(168,206,160,0.25);
+      margin-bottom: 12px;
+    }
+
+    .yard-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .yard-cell {
+      height: 34px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #163c1e, #0a140c);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .yard-cell::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(
+        135deg,
+        rgba(122, 214, 118, 0.7) 1px,
+        transparent 1px
+      );
+      background-size: 6px 6px;
+      mix-blend-mode: screen;
+      opacity: 0.3;
+    }
+
+    .yard-label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .hero-match-card {
+      background: #0c150d;
+      border-radius: 16px;
+      padding: 14px;
+      border: 1px solid rgba(168,206,160,0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .match-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .match-avatars {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #041105;
+      background: radial-gradient(circle at 20% 20%, #fefefe, #d2ffb0);
+    }
+
+    .avatar.green {
+      background: radial-gradient(circle at 20% 20%, #b7ffc3, #68c15c);
+    }
+
+    .match-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .match-pill {
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(10, 20, 12, 0.9);
+      border: 1px solid rgba(168, 206, 160, 0.2);
+    }
+
+    .match-pill strong {
+      color: #e6f7e3;
+      font-weight: 500;
+    }
+
+    .match-footer {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Sections */
+
+    section {
+      margin-bottom: 48px;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 20px;
+    }
+
+    /* Features */
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: linear-gradient(145deg, #0a140b, #050906);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(168,206,160,0.2);
+      padding: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    }
+
+    .feature-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .feature-title {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .feature-text {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Testimonials */
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .testimonial-card {
+      background: #050906;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(168,206,160,0.2);
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonial-quote {
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .testimonial-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .testimonial-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: rgba(168,206,160,0.7);
+      margin-bottom: 6px;
+    }
+
+    .quote-mark {
+      position: absolute;
+      font-size: 50px;
+      right: 14px;
+      top: -10px;
+      color: rgba(104,193,92,0.03);
+    }
+
+    /* Why WYT */
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .why-list {
+      list-style: none;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .why-list li {
+      margin-bottom: 10px;
+    }
+
+    .why-list li strong {
+      color: #e6f7e3;
+      font-weight: 500;
+    }
+
+    .why-card {
+      background: #050906;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(168,206,160,0.2);
+      padding: 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .why-card strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Footer */
+
+    footer {
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px solid rgba(168,206,160,0.2);
+      padding-top: 16px;
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 12px;
+    }
+
+    .footer-link {
+      cursor: pointer;
+    }
+
+    .footer-link:hover {
+      color: var(--accent);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 840px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-visual {
+        order: -1;
+      }
+
+      .feature-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .testimonials-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .why-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .nav-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .app-launch {
+        max-width: calc(100% - 24px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <div class="brand-mark">W</div>
+        <div class="brand-text">
+          <div class="brand-name">WYT</div>
+          <div class="brand-tagline">Where Yard-Tenders Thrive</div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <div class="nav-link">How It Works</div>
+        <div class="nav-link">Stories</div>
+        <button class="nav-cta">Get Early Access</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div>
+          <div class="hero-kicker">The #1 app for lawn-care singles</div>
+          <h1 class="hero-title">
+            Love grows where <span>yard-tenders</span> meet.
+          </h1>
+          <p class="hero-subtitle">
+            WYT is the dating app for people who know that true heritage is measured in
+            mower lines, not bloodlines.
+          </p>
+
+          <div class="hero-pills">
+            <div class="pill pill-strong">Mower-type matching</div>
+            <div class="pill">Fertilizer philosophy filters</div>
+            <div class="pill">Edging precision scores</div>
+            <div class="pill">Lawn‑heritage community</div>
+          </div>
+
+          <div class="hero-cta-row">
+            <button class="hero-cta-primary">Join the Waitlist</button>
+            <button class="hero-cta-secondary">See how WYT works</button>
+          </div>
+
+          <div class="hero-footnote">
+            Built for the <strong>keepers of the suburban flame</strong> — the ones who edge,
+            mulch, and mow with devotion.
+          </div>
+        </div>
+
+        <!-- Hero Visual -->
+        <div class="hero-visual">
+          <div class="hero-badge">Live in select neighborhoods · Beta</div>
+          <div class="hero-yard-card">
+            <div class="yard-label">Sample Yard Match · Curb Appeal 9.7</div>
+            <div class="yard-grid">
+              <div class="yard-cell"></div>
+              <div class="yard-cell"></div>
+              <div class="yard-cell"></div>
+              <div class="yard-cell"></div>
+              <div class="yard-cell"></div>
+              <div class="yard-cell"></div>
+              <div class="yard-cell"></div>
+              <div class="yard-cell"></div>
+              <div class="yard-cell"></div>
+              <div class="yard-cell"></div>
+              <div class="yard-cell"></div>
+              <div class="yard-cell"></div>
+              <div class="yard-cell"></div>
+              <div class="yard-cell"></div>
+              <div class="yard-cell"></div>
+              <div class="yard-cell"></div>
+            </div>
+          </div>
+
+          <div class="hero-match-card">
+            <div class="match-header">
+              <span>New Match · Lawn Heritage 98%</span>
+              <span>🔥 3.0" Mow Height</span>
+            </div>
+            <div class="match-avatars">
+              <div class="avatar">K</div>
+              <div class="avatar green">B</div>
+              <div style="font-size: 12px; color: var(--muted);">
+                Kelsey &amp; Brad matched over a shared devotion to
+                <span style="color: #e6f7e3;">diagonal stripes &amp; seasonal aeration</span>.
+              </div>
+            </div>
+            <div class="match-pill-row">
+              <div class="match-pill"><strong>Zero‑turn</strong> supremacy</div>
+              <div class="match-pill"><strong>Organic</strong> fertilizer only</div>
+              <div class="match-pill"><strong>Edges</strong> every other Saturday</div>
+              <div class="match-pill"><strong>Rain‑date mowing</strong> compatible</div>
+            </div>
+            <div class="match-footer">
+              <span>“Nice mulch job” was their first DM.</span>
+              <span>💚 WYT Verified</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section>
+        <div class="section-kicker">Features</div>
+        <h2 class="section-title">Built for people who take lawns seriously.</h2>
+        <p class="section-sub">
+          We don’t match you on star signs or vague vibes. We match you on
+          <strong>mower type, edging discipline, fertilizer philosophy, and curb-appeal conviction</strong>.
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-label">Match by mower</div>
+            <h3 class="feature-title">Your mower says more than your bio.</h3>
+            <p class="feature-text">
+              Push. Riding. Zero‑turn. Artisanal reel. Tell us what you mow with, and we’ll show you
+              people who respect that choice on a spiritual level.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-label">Fertilizer philosophy</div>
+            <h3 class="feature-title">Organic, synthetic, or chaotic neutral.</h3>
+            <p class="feature-text">
+              Some people swear by compost tea. Others worship at the altar of N‑P‑K ratios.
+              WYT lets you filter for the nutrient doctrine you can actually live with.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-label">Edging precision</div>
+            <h3 class="feature-title">Because “good enough” is not enough.</h3>
+            <p class="feature-text">
+              Rate and be rated on edging crispness, line discipline, and your stance on
+              grass creeping over the sidewalk. (If you’re okay with it, WYT is not for you.)
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section>
+        <div class="section-kicker">Stories</div>
+        <h2 class="section-title">From lonely lawns to legendary love.</h2>
+        <p class="section-sub">
+          Real people. Real yards. Real relationships rooted in shared lawn heritage —
+          the rituals, habits, and weekend runs that make a house feel like home.
+        </p>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <div class="quote-mark">“</div>
+            <div class="testimonial-tag">Kelsey · 32 · Bermuda Grass Traditionalist</div>
+            <p class="testimonial-quote">
+              “I met Brad on WYT and the first thing he asked was, ‘What’s your mower height?’
+              I knew he was The One. Anyone can say they’re committed — but if you’re not mowing
+              at three inches, I can’t trust you.”
+            </p>
+            <div class="testimonial-meta">
+              Now married, still mowing at 3", still roasting the neighbor’s uneven stripes.
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="quote-mark">“</div>
+            <div class="testimonial-tag">Megan · 29 · Mulch-Forward Minimalist</div>
+            <p class="testimonial-quote">
+              “Before WYT, I dated men who didn’t even own a leaf blower. Now I’m with someone
+              who aerates seasonally. I feel seen, appreciated, and my flower beds have never looked better.”
+            </p>
+            <div class="testimonial-meta">
+              They bond over shared Google calendar reminders labeled “Overseed + Chill.”
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="quote-mark">“</div>
+            <div class="testimonial-tag">Hannah · 35 · Overseeding Enthusiast</div>
+            <p class="testimonial-quote">
+              “I used to hide my passion for fertilizer ratios. On WYT, it’s foreplay. We spent
+              our third date arguing about slow‑release granules vs. liquid feed. That’s when I knew:
+              this is love.”
+            </p>
+            <div class="testimonial-meta">
+              They send each other soil test results like other couples send selfies.
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="quote-mark">“</div>
+            <div class="testimonial-tag">Trevor · 38 · Proud Father of Two Future Yard Legends</div>
+            <p class="testimonial-quote">
+              “Every woman on WYT cared about lawn heritage — actual lawn heritage. My wife and I bonded
+              over our shared devotion to a 3‑inch mow height. Now we’ve got two little seedlings of our own,
+              Holden and McVay, already learning to respect the rake.”
+            </p>
+            <div class="testimonial-meta">
+              Family motto: “We don’t step on stripes.”
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Why WYT -->
+      <section>
+        <div class="section-kicker">Why WYT</div>
+        <h2 class="section-title">Because curb appeal is a love language.</h2>
+        <p class="section-sub">
+          WYT isn’t just a dating app. It’s a community of lawn-care loyalists who believe that
+          devotion shows up in the details: clean lines, sharp blades, and showing up every weekend.
+        </p>
+
+        <div class="why-grid">
+          <ul class="why-list">
+            <li><strong>Curb appeal is character.</strong> The way someone treats their yard tells
+              you how they treat everything else.</li>
+            <li><strong>Consistency is compatibility.</strong> You both show up — for the lawn, and for each other.</li>
+            <li><strong>Rituals build roots.</strong> Saturday mow, Sunday coffee on the porch, evening sprinkler checks.</li>
+            <li><strong>Shared heritage matters.</strong> Not bloodlines — lawn lines. The patterns you choose, the habits you keep.</li>
+          </ul>
+          <div class="why-card">
+            <strong>Here’s what we believe:</strong><br><br>
+            A well‑maintained yard is a well‑maintained heart.  
+            The people who care about the small things can be trusted with the big things.  
+            And somewhere out there, there’s someone who will see your perfectly edged sidewalk
+            and think, “That’s my person.”
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> WYT · Where Yard-Tenders Thrive.</div>
+      <div class="footer-links">
+        <div class="footer-link">Community Guidelines</div>
+        <div class="footer-link">Lawn Heritage Code</div>
+        <div class="footer-link">Press</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- App launch badge -->
+  <div class="app-launch">
+    <div class="app-launch-emoji">🍂</div>
+    <div class="app-launch-text">
+      <strong>WYT App Coming Fall 2025</strong><br />
+      Prepare your yard. Prepare your heart.
+    </div>
+  </div>
+
+  <script>
+    // Set footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
